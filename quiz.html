@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta namce="viewport" content="width=device-width, initial-scale=1">
+    <title>Golyatabor quiz</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        .quizalap {
+            font-family: "copperplate",monospace;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .ora {
+            font-weight: bold;
+            text-align: right;
+        }
+
+            .ora.vege {
+                color: red;
+            }
+
+        h2.kerdes {
+            font-size: 50px;
+            background-color: #d0ecff;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: normal;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: justify;
+            font-weight: bold;
+        }
+
+        .valaszok {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+
+        .valasz {
+            border: none;
+            padding: 24px 32px;
+            font-size: 45px;
+            background-color: aquamarine;
+            color: black;
+            font-weight: bold;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+
+        .nemjo {
+            pointer-events: none;
+        }
+
+
+        .valasz.helyes {
+            background-color: #20b720;
+            color: #222;
+        }
+
+
+        .valasz.helytelen {
+            background-color: #e63946;
+        }
+
+        .kovetkezo-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            display: block;
+            margin: 20px auto;
+            width: auto; /* fontos! ne legyen fix szélessége */
+        }
+
+            .kovetkezo-btn img {
+                display: block;
+                width: 300px; /* itt állítsd a méretet */
+                height: auto;
+            }
+
+        .eredmeny {
+            display: none;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            font-family: "Roboto",sans-serif;
+            padding: 16px;
+            font-weight: bold;
+            font-size: 40px;
+        }
+
+
+        .kerdes-kontener {
+            padding: 12px;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+            .kerdes-kontener.helytelen {
+                background-color: #e63946;
+                color: white;
+            }
+
+        .kerdes-szam {
+            font-size: 40px;
+            margin-right: 16px;
+            background: #1d3557;
+            color: white;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        #keret {
+            padding-top: 200px;
+        }
+
+        body {
+            margin: auto;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom, #cc00c2, #030066);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: white;
+            text-align: center;
+        }
+
+
+        #cim {
+            text-align: center;
+            padding-top: 80px;
+            font-size: 100px;
+            font-weight: bold;
+            font-family: "copperplate",monospace;
+        }
+
+        .ujraprobalas {
+            color: black;
+            border: black solid 5px;
+            padding: 12px 32px;
+            font-size: 30px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 3px;
+            cursor: pointer;
+            width: fit-content;
+            text-align: center;
+            align-content: center;
+            margin-left: auto;
+            margin-right: auto;
+            display: block;
+            width: 300px;
+            font-style: italic;
+        }
+
+        #golya {
+            display: block;
+            margin: auto;
+            width: 800px;
+        }
+
+        .kerdes-kontener.helyes {
+            background-color: #51e351;
+            color: #222;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="cim">Gólyanap quiz</h1>
+    <div id="keret">
+    <div class="quizalap">
+        
+        
+        <h2 class="kerdes">
+            
+        </h2>
+        <div class="valaszok">
+            
+        </div>
+
+        <button class="kovetkezo-btn" type="submit">
+            <img src="https://i.imgur.com/WBWrMMP.png" alt="Kovetkezo" style="height: 250px;">
+        </button>
+    </div>
+    </div>
+
+    <div class="eredmeny">
+        <h2 id="pont"></h2>
+        <div class="kerdes-kontener helytelen">
+            <div class="kerdes"> Hany eves vagy</div>
+            <div class="te-valaszod">Te valaszod: semmi</div>
+            <div class="helyes-valasz">Helyes valasz: helyes</div>
+        </div>
+        <div class="kerdes-kontener">
+            <div class="kerdes"> Hany eves vagy</div>
+            <div class="te-valaszod">Te valaszod: semmi</div>
+            <div class="helyes-valasz">Helyes valasz: helyes</div>
+        </div>
+        <div class="kerdes-kontener">
+            <div class="kerdes"> Hany eves vagy</div>
+            <div class="te-valaszod">Te valaszod: semmi</div>
+            <div class="helyes-valasz">Helyes valasz: helyes</div>
+        </div>
+        <div class="kerdes-kontener">
+            <div class="kerdes"> Hany eves vagy</div>
+            <div class="te-valaszod">Te valaszod: semmi</div>
+            <div class="helyes-valasz">Helyes valasz: helyes</div>
+        </div>
+        <div class="kerdes-kontener">
+            <div class="kerdes"> Hany eves vagy</div>
+            <div class="te-valaszod">Te valaszod: semmi</div>
+            <div class="helyes-valasz">Helyes valasz: helyes</div>
+        </div>
+        <div class="kerdes-kontener">
+            <div class="kerdes"> Hany eves vagy</div>
+            <div class="te-valaszod">Te valaszod: semmi</div>
+            <div class="helyes-valasz">Helyes valasz: helyes</div>
+        </div>
+
+        <button class="ujraprobalas">Probald ujra</button>
+
+    </div>
+
+    <script>
+        let quizData = [
+            {
+                kerdes: "Melyik a legnagyobb bolygó a Naprendszerben?",
+                valaszok: ["Föld", "Mars", "Jupiter", "Vénusz"],
+                helyes: "Jupiter"
+            },
+            {
+                kerdes: "Ki írta a János vitéz című művet?",
+                valaszok: ["Arany János", "Petőfi Sándor", "Vörösmarty Mihály", "Móra Ferenc"],
+                helyes: "Petőfi Sándor"
+            },
+            {
+                kerdes: "Melyik ország fővárosa Párizs?",
+                valaszok: ["Olaszország", "Németország", "Franciaország", "Spanyolország"],
+                helyes: "Franciaország"
+            },
+            {
+                kerdes: "Melyik évben volt a honfoglalás a magyar történelemben?",
+                valaszok: ["796", "895", "1000", "1222"],
+                helyes: "895"
+            },
+            {
+                kerdes: "Melyik évben lett István király Magyarország első királya?",
+                valaszok: ["896", "1000", "1222", "1526"],
+                helyes: "1000"
+            },
+            {
+                kerdes: "Ki volt az első magyar király?",
+                valaszok: ["Koppány", "Géza fejedelem", "I. István", "I. László"],
+                helyes: "I. István"
+            },
+            {
+                kerdes: "Melyik csatában vesztették életüket II. Lajos és a magyar sereg nagy része?",
+                valaszok: ["Muhi", "Augsburg", "Mohács", "Nikápoly"],
+                helyes: "Mohács"
+            },
+            {
+                kerdes: "Mi volt a Magna Charta?",
+                valaszok: ["Angol hajózási térkép", "Francia alkotmány", "Német-római császári rendelet", "Az angol nemesség jogait rögzítő okirat"],
+                helyes: "Az angol nemesség jogait rögzítő okirat"
+            },
+            {
+                kerdes: "Ki írta Az ember tragédiáját?",
+                valaszok: ["Jókai Mór", "Arany János", "Madách Imre", "Katona József"],
+                helyes: "Madách Imre"
+            },
+            {
+                kerdes: "Milyen műfaj a „Toldi”?",
+                valaszok: ["Regény", "Novella", "Elbeszélő költemény", "Tragédia"],
+                helyes: "Elbeszélő költemény"
+            },
+            {
+                kerdes: "Ki volt az a magyar költő, aki részt vett a szabadságharcban, és 26 évesen meghalt?",
+                valaszok: ["Ady Endre", "Vörösmarty Mihály", "Arany János", "Petőfi Sándor"],
+                helyes: "Petőfi Sándor"
+            },
+            {
+                kerdes: "Mi a megoldása az alábbi egyenletnek: 2x + 5 = 13 ?",
+                valaszok: ["3", "4", "5", "6"],
+                helyes: "4"
+            },
+            {
+                kerdes: "Mekkora a háromszög belső szögeinek összege?",
+                valaszok: ["360°", "180°", "160°", "270°"],
+                helyes: "180°"
+            },
+            {
+                kerdes: "Mennyi a 20%-a a 150-nek?",
+                valaszok: ["30", "35", "20", "40"],
+                helyes: "30"
+            },
+            {
+                kerdes: "Mi a gyorsulás mértékegysége az SI-rendszerben?",
+                valaszok: ["m/s", "m/s²", "km/h", "N"],
+                helyes: "m/s²"
+            },
+            {
+                kerdes: "Melyik törvény írja le az erő és gyorsulás kapcsolatát?",
+                valaszok: ["Newton I. törvénye", "Newton II. törvénye", "Archimédesz törvénye", "Pascal törvénye"],
+                helyes: "Newton II. törvénye"
+            },
+            {
+                kerdes: "Melyik részecske nem található az atommagban?",
+                valaszok: ["Proton", "Neutron", "Elektron", "Mindegyik"],
+                helyes: "Elektron"
+            },
+            {
+                kerdes: "Mikor egyesült Pest, Buda és Óbuda, létrehozva Budapestet?",
+                valaszok: ["1848", "1867", "1873", "1918"],
+                helyes: "1873"
+            },
+            {
+                kerdes: "Melyik szám osztható 3-mal, de nem osztható 2-vel?",
+                valaszok: ["12", "9", "6", "18"],
+                helyes: "9"
+            },
+            {
+                kerdes: "Ki írta a Toldi című művet?",
+                valaszok: ["Petőfi Sándor", "Arany János", "Vörösmarty Mihály", "Jókai Mór"],
+                helyes: "Arany János"
+            },
+            {
+                kerdes: "Mennyi az 5² + 3² értéke?",
+                valaszok: ["25", "50", "34", "64"],
+                helyes: "34"
+            },
+            {
+                kerdes: "Ki írta a Bánk bán című tragédiát?",
+                valaszok: ["Katona József", "Arany János", "Jókai Mór", "Vörösmarty Mihály"],
+                helyes: "Katona József"
+            },
+            {
+                kerdes: "Mi a háromszög egyenlő szárú változatának sajátossága?",
+                valaszok: ["Két oldala egyenlő", "Minden oldala különböző", "Nincs szimmetriatengelye", "Csak derékszögű lehet"],
+                helyes: "Két oldala egyenlő"
+            },
+            {
+                kerdes: "Melyik király uralkodása alatt történt a tatárjárás?",
+                valaszok: ["I. István", "IV. Béla", "II. András", "Károly Róbert"],
+                helyes: "IV. Béla"
+            },
+            {
+                kerdes: "Melyik műfajra jellemző a párbeszédes forma és a színpadi előadás?",
+                valaszok: ["Elbeszélő költemény", "Regény", "Tragédia", "Esszé"],
+                helyes: "Tragédia"
+            },
+            {
+                kerdes: "Mi a víz képlete?",
+                valaszok: ["CO₂", "H₂O", "O₂", "NaCl"],
+                helyes: "H₂O"
+            },
+            {
+                kerdes: "Hány fokos egy derékszög?",
+                valaszok: ["90°", "45°", "60°", "180°"],
+                helyes: "90°"
+            },
+            {
+                kerdes: "Melyik fizikai mennyiség jele az 's'?",
+                valaszok: ["Sebesség", "Út", "Erő", "Idő"],
+                helyes: "Út"
+            },
+            {
+                kerdes: "Ki írta a Föltámadott a tenger című verset?",
+                valaszok: ["Ady Endre", "Arany János", "Vörösmarty Mihály", "Petőfi Sándor"],
+                helyes: "Petőfi Sándor"
+            },
+
+        ]
+
+
+
+        const quizalap = document.querySelector(".quizalap");
+        const kerdes = document.querySelector(".kerdes");
+        const valaszok = document.querySelector(".valaszok");
+        const kovetkezobtn = document.querySelector(".kovetkezo-btn");
+        const eredmeny = document.querySelector(".eredmeny");
+
+        let kerdesszam = 0;
+        let pont = 0;
+        const max_kerdes = 20;
+
+        const kever = Array => {
+            return Array.slice().sort(() => Math.random() - 0.5);
+        }
+
+        quizData = kever(quizData);
+
+        const resetLocalStorage = () => {
+            for (i = 0; i < max_kerdes; i++) {
+                localStorage.removeItem(`sajatvalasz_${i}`);
+            }
+        };
+
+        resetLocalStorage();
+
+        const ellenorzes = (e) => {
+            let sajatvalasz = e.target.textContent;
+            if (sajatvalasz === quizData[kerdesszam].helyes) {
+                pont++;
+                e.target.classList.add("helyes");
+            } else {
+                e.target.classList.add("helytelen");
+            }
+
+            localStorage.setItem(`sajatvalasz_${kerdesszam}`, sajatvalasz);
+
+            let mindenvalasz = document.querySelectorAll(".quizalap .valasz");
+            mindenvalasz.forEach(o => {
+                o.classList.add("nemjo")
+            })
+
+        }
+
+        const createKerdes = () => {
+            valaszok.innerHTML = "";
+            kerdes.innerHTML = `<span class='kerdes-szam'>${kerdesszam + 1}/${max_kerdes}</span>${quizData[kerdesszam].kerdes}`;
+
+            const kevertvalasz = kever(quizData[kerdesszam].valaszok);
+
+            kevertvalasz.forEach(o => {
+                const valasz = document.createElement("button");
+                valasz.classList.add("valasz")
+                valasz.innerHTML = o;
+                valasz.addEventListener("click", (e) => {
+                    ellenorzes(e);
+                })
+                valaszok.appendChild(valasz);
+            });
+        };
+
+        const ujra = () => {
+            kerdesszam = 0;
+            pont = 0;
+            quizData = kever(quizData);
+            resetLocalStorage();
+
+            createKerdes();
+            eredmeny.style.display = "none";
+            quizalap.style.display = "block";
+        }
+
+        const Displayeredmeny = () => {
+            eredmeny.style.display = "flex";
+            quizalap.style.display = "none";
+            eredmeny.innerHTML = "";
+
+            const eredmenyheading = document.createElement("h2");
+            eredmenyheading.innerHTML = `Eredmény: ${pont}/${max_kerdes}.`;
+            eredmeny.appendChild(eredmenyheading);
+
+            for (let i = 0; i < max_kerdes; i++) {
+                const eredmenyErtek = document.createElement("div");
+                eredmenyErtek.classList.add("kerdes-kontener");
+
+                const sajatvalasz = localStorage.getItem(`sajatvalasz_${i}`);
+                const helyesvalasz = quizData[i].helyes;
+
+                let helyesenvalaszolt = sajatvalasz === helyesvalasz;
+
+                if (!helyesenvalaszolt) {
+                    eredmenyErtek.classList.add("helytelen");
+                } else {
+                    eredmenyErtek.classList.add("helyes");
+                }
+
+                eredmenyErtek.innerHTML = `<div class="kerdes">Kérdes ${i + 1}: ${quizData[i].kerdes
+                    }</div>
+            <div class="te-valaszod">Te válaszod: ${sajatvalasz || "Nem válaszolt"}</div>`
+
+
+                eredmeny.appendChild(eredmenyErtek);
+
+
+            }
+
+            const ujraprobalkozas = document.createElement("button");
+            ujraprobalkozas.classList.add("ujraprobalas");
+            ujraprobalkozas.innerHTML = "Újra Próbálás";
+            ujraprobalkozas.addEventListener("click", ujra);
+            eredmeny.appendChild(ujraprobalkozas);
+        };
+
+        createKerdes();
+
+        const Displaykovikerdes = () => {
+            if (kerdesszam >= max_kerdes - 1) {
+                Displayeredmeny();
+                return;
+            }
+
+            kerdesszam++;
+            createKerdes();
+        }
+
+        kovetkezobtn.addEventListener("click", Displaykovikerdes)
+
+
+
+    </script>
+    
+
+    <img id="golya" src="https://i.imgur.com/dAjeB7l.png" alt="golya">
+</body>
+</html>
